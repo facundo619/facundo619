@@ -807,5 +807,38 @@
   </script>
 
       <script src="main.js" defer></script>
+
+    <script>
+const estimateForm = document.querySelector('#free-quote form');
+
+estimateForm.addEventListener('submit', async function(event) {
+  event.preventDefault();
+
+  const button = estimateForm.querySelector('button[type="submit"]');
+  button.disabled = true;
+  button.textContent = 'Sending...';
+
+  try {
+    const response = await fetch(estimateForm.action, {
+      method: 'POST',
+      body: new FormData(estimateForm),
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+
+    if (response.ok) {
+      window.location.href = 'https://facundotrees.com/thank-you.html';
+    } else {
+      alert('Unable to submit your request. Please try again.');
+    }
+  } catch (error) {
+    alert('Connection error. Please try again.');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Request My Free Estimate';
+  }
+});
+</script>
 </body>
 </html>
